@@ -1,4 +1,10 @@
 package com.lamvandi.service.token;
 
-public class RefreshTokenService {
+import com.lamvandi.entity.User;
+
+public interface RefreshTokenService {
+
+    String issue(User user);
+
+    User validateActive(String refreshTokenValue);
 }

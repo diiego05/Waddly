@@ -1,4 +1,13 @@
 package com.lamvandi.service.token;
 
-public class JwtService {
+import com.lamvandi.entity.User;
+import org.springframework.security.core.userdetails.UserDetails;
+
+public interface JwtService {
+
+    String generateToken(User user);
+
+    String extractUsername(String token);
+
+    boolean isTokenValid(String token, UserDetails userDetails);
 }

@@ -1,4 +1,6 @@
 package com.lamvandi.constant;
 
-public class OtpType {
+public enum OtpType {
+    REGISTER,
+    FORGOT_PASSWORD
 }

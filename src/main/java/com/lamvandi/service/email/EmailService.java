@@ -1,4 +1,6 @@
 package com.lamvandi.service.email;
 
-public class EmailService {
+public interface EmailService {
+
+    void sendHtml(String to, String subject, String htmlContent);
 }
