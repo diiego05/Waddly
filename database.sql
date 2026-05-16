@@ -25,6 +25,8 @@ INSERT INTO roles (id, name, description) VALUES
 CREATE TABLE users (
     id                  BIGINT          AUTO_INCREMENT PRIMARY KEY,
     full_name           VARCHAR(100)    NOT NULL,
+    phone               VARCHAR(20)     NULL,
+    date_of_birth       DATE            NULL,
     email               VARCHAR(150)    NOT NULL UNIQUE,
     password            VARCHAR(255)    NULL,
     auth_provider       VARCHAR(20)     NOT NULL DEFAULT 'LOCAL',
@@ -78,3 +80,7 @@ CREATE TABLE refresh_tokens (
 	('User Demo',        'user@waddly.com',       '$2a$12$XLv2N2xyfN/49PapOY9Sv.wG/ZXcNKaldRFmGWsviLHKPMOxkYS/O', 2, TRUE),
 	('Organizer Demo',   'organizer@waddly.com',  '$2a$12$XLv2N2xyfN/49PapOY9Sv.wG/ZXcNKaldRFmGWsviLHKPMOxkYS/O', 3, TRUE),
 	('Checker Demo',     'checker@waddly.com',    '$2a$12$XLv2N2xyfN/49PapOY9Sv.wG/ZXcNKaldRFmGWsviLHKPMOxkYS/O', 4, TRUE);
+
+-- Nếu DB đã tạo trước đó, chạy thêm:
+-- ALTER TABLE users ADD COLUMN phone VARCHAR(20) NULL AFTER full_name;
+-- ALTER TABLE users ADD COLUMN date_of_birth DATE NULL AFTER phone;

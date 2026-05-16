@@ -40,6 +40,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/", "/login").permitAll()
                         .requestMatchers(HttpMethod.POST,
                                 ApiEndpoint.LOGIN,
+                                ApiEndpoint.LOGIN_GOOGLE,
                                 ApiEndpoint.REFRESH,
                                 ApiEndpoint.REGISTER,
                                 ApiEndpoint.VERIFY_REGISTER,

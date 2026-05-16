@@ -1,4 +1,26 @@
 package com.lamvandi.dto.request.user;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@Getter
+@Setter
 public class UpdateProfileRequest {
+
+    @NotBlank
+    @Size(max = 100)
+    private String fullName;
+
+    @Pattern(regexp = "^$|^0[0-9]{9,14}$", message = "Số điện thoại không hợp lệ")
+    @Size(max = 20)
+    private String phone;
+
+    @Past(message = "Ngày sinh phải ở trong quá khứ")
+    private LocalDate dateOfBirth;
 }

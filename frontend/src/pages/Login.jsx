@@ -1,22 +1,54 @@
-import React, { useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { login, clearError } from '../redux/authSlice';
+import { GoogleLogin } from '@react-oauth/google';
+import { login, loginWithGoogle, clearError } from '../redux/authSlice';
 import AuthLayout from '../components/AuthLayout';
-import { ArrowRight, Mail, Lock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [googleWidth, setGoogleWidth] = useState(360);
+  const googleWrapRef = useRef(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { loading, error } = useSelector((state) => state.auth);
+  const googleConfigured = Boolean(
+    import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim()
+    && !import.meta.env.VITE_GOOGLE_CLIENT_ID.includes('your-client-id')
+  );
+
+  useEffect(() => {
+    const updateWidth = () => {
+      if (googleWrapRef.current) {
+        setGoogleWidth(googleWrapRef.current.offsetWidth);
+      }
+    };
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    dispatch(clearError());
     const result = await dispatch(login({ email, password }));
     if (login.fulfilled.match(result)) {
-      navigate('/');
+      const redirect = result.payload?.data?.redirect_path || result.payload?.data?.redirectPath || '/';
+      navigate(redirect);
+    }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    if (!credentialResponse?.credential) {
+      return;
+    }
+    dispatch(clearError());
+    const result = await dispatch(loginWithGoogle({ id_token: credentialResponse.credential }));
+    if (loginWithGoogle.fulfilled.match(result)) {
+      const redirect = result.payload?.data?.redirect_path || result.payload?.data?.redirectPath || '/';
+      navigate(redirect);
     }
   };
 
@@ -29,7 +61,7 @@ const Login = () => {
     >
       <form onSubmit={handleSubmit}>
         <div className="form-group">
-          <label className="form-label">Email hoặc số điện thoại</label>
+          <label className="form-label">Email</label>
           <input
             type="text"
             className="form-input"
@@ -65,17 +97,28 @@ const Login = () => {
           {loading ? 'Đang xử lý...' : 'Đăng nhập'} <ArrowRight size={18} />
         </button>
 
-        <div className="divider" style={{ margin: '32px 0' }}>
-          <span style={{ background: 'white', padding: '0 12px', fontSize: '12px', fontWeight: 600, color: '#999' }}>HOẶC ĐĂNG NHẬP BẰNG</span>
+        <div className="auth-divider">
+          <span>HOẶC ĐĂNG NHẬP BẰNG</span>
         </div>
 
-        <div className="social-btns">
-          <button type="button" className="social-btn">
-            <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="Google" /> Google
-          </button>
-          <button type="button" className="social-btn">
-            <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" width="20" alt="Facebook" /> Facebook
-          </button>
+        <div className="social-btns social-btns--center" ref={googleWrapRef}>
+          {googleConfigured ? (
+            <div className="google-login-wrap">
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={() => dispatch(clearError())}
+                theme="outline"
+                size="large"
+                text="signin_with"
+                shape="rectangular"
+                width={googleWidth}
+              />
+            </div>
+          ) : (
+            <p style={{ fontSize: '13px', color: '#888', textAlign: 'center' }}>
+              Thêm VITE_GOOGLE_CLIENT_ID vào file .env để bật đăng nhập Google.
+            </p>
+          )}
         </div>
 
         <p className="auth-footer">

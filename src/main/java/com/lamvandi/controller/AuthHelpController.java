@@ -20,6 +20,7 @@ public class AuthHelpController {
                 "register", "POST " + ApiEndpoint.REGISTER + "  (JSON: fullName, email, password)",
                 "verifyRegister", "POST " + ApiEndpoint.VERIFY_REGISTER + "  (JSON: email, code)",
                 "login", "POST " + ApiEndpoint.LOGIN + "  (JSON: email, password)",
+                "loginGoogle", "POST " + ApiEndpoint.LOGIN_GOOGLE + "  (JSON: id_token)",
                 "refresh", "POST " + ApiEndpoint.REFRESH + "  (JSON: refreshToken)",
                 "note", "ECONNREFUSED = chưa chạy Spring Boot hoặc sai server.port");
     }
